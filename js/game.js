@@ -31,6 +31,11 @@ function zoomTo(svg, ids) {
   const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
   const w = Math.max(...boxes.map(b => b.x + b.width)) - x, h = Math.max(...boxes.map(b => b.y + b.height)) - y;
   svg.setAttribute('viewBox', `${x - 6} ${y - 6} ${w + 12} ${h + 12}`);
+  // Numbers keep the same size on screen, however small the map is drawn
+  new ResizeObserver(() => {
+    const scale = Math.min(svg.clientWidth / (w + 12), svg.clientHeight / (h + 12));
+    if (scale) svg.style.setProperty('--num', `${18 / scale}px`);
+  }).observe(svg);
 }
 function putNumber(svg, id, n) {
   const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
@@ -329,7 +334,7 @@ function finish({ r, id, missed }) {
   const nodes = [el('h2', 'big', 'Bé đã khám phá'), stamp], done = !before && finished(r);
   if (done) {
     const next = VIETNAM_REGIONS[VIETNAM_REGIONS.indexOf(r) + 1];
-    nodes.push(el('p', '', `🏅 Bé đã đi hết vùng ${r.name}!${next ? ` Vùng ${next.name} đã mở.` : ''}`));
+    nodes.push(el('p', '', `🏅 Bé đã đi hết vùng ${r.name}!${next ? ` Vùng ${next.name} ${ready(next) ? 'đã mở' : 'sắp có'}.` : ''}`));
   }
   centerScreen(friend, ...nodes);
   friend.say('', RESULT_LINES[stars], true);

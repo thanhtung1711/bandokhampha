@@ -31,7 +31,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 #map svg { width: 100%; height: 100%; display: block; }
 #map path { fill: #eef2f5; stroke: #7a5a2f; vector-effect: non-scaling-stroke; }
 #map path.tap { cursor: pointer; }
-#map .num { font: 800 9px 'Baloo 2', sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#map .num { font: 800 var(--num, 9px) 'Baloo 2', sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 #panel { flex: 1; min-height: 0; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 #panel::before, #panel::after { content: ''; margin: auto; }
 
