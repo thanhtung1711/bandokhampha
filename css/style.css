@@ -32,6 +32,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 #map path { fill: #eef2f5; stroke: #7a5a2f; vector-effect: non-scaling-stroke; }
 #map path.tap { cursor: pointer; }
 #map .num { font: 800 var(--num, 9px) 'Baloo 2', sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.inset rect { fill: #d9f1ff; stroke: var(--ink); vector-effect: non-scaling-stroke; }
+.inset use { fill: #eef2f5; stroke: #7a5a2f; }
+.inset text { font: 700 min(calc(var(--num, 9px) * .72), 32px) 'Baloo 2', sans-serif; fill: var(--ink); text-anchor: middle; }
+.inset.tap { cursor: pointer; }
 #panel { flex: 1; min-height: 0; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 #panel::before, #panel::after { content: ''; margin: auto; }
 

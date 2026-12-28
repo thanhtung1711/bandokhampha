@@ -37,6 +37,13 @@ const VIETNAM_REGIONS = [
     color: '#cdb4db',
     provinces: ['vn-48', 'vn-51', 'vn-52', 'vn-66', 'vn-56', 'vn-68'],
     // Đà Nẵng, Quảng Ngãi, Gia Lai, Đắk Lắk, Khánh Hòa, Lâm Đồng
+    // The archipelagos lie far out at sea: they get their own frames, so the provinces stay big enough to tap.
+    // Boxes are [x, y, width, height] in map units: `from` = place on the map, `to` = frame in the zoomed view.
+    view: [312, 438, 310, 380],
+    insets: [
+      { id: 'vn-48', name: 'Hoàng Sa', from: [546, 395, 110, 102], to: [470, 442, 146, 110] },
+      { id: 'vn-56', name: 'Trường Sa', from: [470, 742, 487, 284], to: [470, 630, 146, 110] },
+    ],
   },
   {
     id: 'southeast',

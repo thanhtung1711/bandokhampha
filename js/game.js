@@ -26,24 +26,46 @@ const ready = region => region.provinces.every(id => VIETNAM_QUESTIONS[id]);
 const finished = region => region.provinces.every(id => starsOf(id));
 const isOpen = i => i === 0 || kid.openAll || finished(VIETNAM_REGIONS[i - 1]);
 
-function zoomTo(svg, ids) {
+function svgNode(tag, attrs, ...children) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  n.append(...children);
+  return n;
+}
+function boundsOf(svg, ids) {
   const boxes = ids.map(id => svg.getElementById(id).getBBox());
   const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
   const w = Math.max(...boxes.map(b => b.x + b.width)) - x, h = Math.max(...boxes.map(b => b.y + b.height)) - y;
-  svg.setAttribute('viewBox', `${x - 6} ${y - 6} ${w + 12} ${h + 12}`);
+  return [x - 6, y - 6, w + 12, h + 12];
+}
+/** Draw far-away islands in frames beside the mainland, instead of at their true place. */
+function addInsets(svg, insets) {
+  const edge = Math.min(...insets.map(i => i.to[0]));
+  svg.append(svgNode('clipPath', { id: 'mainland' }, svgNode('rect', { x: 0, y: 0, width: edge - 6, height: 2000 })));
+  svg.querySelector('#vn-provinces').setAttribute('clip-path', 'url(#mainland)');
+  svg.querySelector('#vn-labels').remove();
+  insets.forEach(({ id, name, from, to: [x, y, width, height] }) => {
+    const place = svg.getElementById(id), g = svgNode('g', { class: 'inset' });
+    const label = svgNode('text', { x: x + width / 2, y: y + height });
+    label.append(svgNode('tspan', { x: x + width / 2, dy: '1.1em' }, 'Quần đảo'), svgNode('tspan', { x: x + width / 2, dy: '1em' }, name));
+    g.append(svgNode('rect', { x, y, width, height, rx: 8 }),
+      svgNode('svg', { x, y, width, height, viewBox: from.join(' ') }, svgNode('use', { href: `#${id}`, 'stroke-width': 1.2 * Math.max(from[2] / width, from[3] / height) })), label);
+    if (place.onclick) { g.classList.add('tap'); g.onclick = place.onclick; }
+    svg.append(g);
+  });
+}
+function zoomTo(svg, region) {
+  const [x, y, w, h] = region.view ?? boundsOf(svg, region.provinces);
+  svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+  if (region.insets) addInsets(svg, region.insets);
   // Numbers keep the same size on screen, however small the map is drawn
   new ResizeObserver(() => {
-    const scale = Math.min(svg.clientWidth / (w + 12), svg.clientHeight / (h + 12));
+    const scale = Math.min(svg.clientWidth / w, svg.clientHeight / h);
     if (scale) svg.style.setProperty('--num', `${18 / scale}px`);
   }).observe(svg);
 }
 function putNumber(svg, id, n) {
-  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  t.setAttribute('class', 'num');
-  t.setAttribute('x', places[id].x);
-  t.setAttribute('y', places[id].y);
-  t.textContent = n;
-  svg.append(t);
+  svg.append(svgNode('text', { class: 'num', x: places[id].x, y: places[id].y }, n));
 }
 
 /* ---------- Sound ---------- */
@@ -266,7 +288,7 @@ function showRegion(r) {
     list.append(b);
     putNumber(svg, id, i + 1);
   });
-  zoomTo(svg, r.provinces);
+  zoomTo(svg, r);
 }
 
 /* ---------- One round: name the place + 5 authored questions ---------- */
@@ -318,7 +340,7 @@ function ask(round) {
   const friend = buddy(at === 0 ? 'wave' : '', listen);
   const svg = mapScreen(friend, el('h2', '', item.q), list, say);
   svg.getElementById(id).style.fill = 'var(--go)';
-  zoomTo(svg, r.provinces);
+  zoomTo(svg, r);
 }
 
 function finish({ r, id, missed }) {
