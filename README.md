@@ -3,8 +3,8 @@
 Game giáo dục chạy thẳng trên trình duyệt cho trẻ tiểu học: khám phá Việt Nam
 và thế giới, mở khoá từng tỉnh, từng nước bằng cách trả lời câu hỏi.
 
-**Trạng thái:** chơi được 2 vùng: Đồng bằng sông Hồng, Trung du và miền núi
-phía Bắc (15 tỉnh/thành, 2 mức: lớp 1–3 và lớp 4–5). Các vùng khác sắp có.
+**Trạng thái:** chơi được 3 vùng: Đồng bằng sông Hồng, Trung du và miền núi
+phía Bắc, Bắc Trung Bộ (20 tỉnh/thành, 2 mức: lớp 1–3 và lớp 4–5). Các vùng khác sắp có.
 
 ## Chạy thử
 
