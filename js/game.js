@@ -1,4 +1,4 @@
-/* ENGINE + UI. No content here: see data-vietnam*.js. */
+/* ENGINE + UI. No content here: see data-vietnam*.js and data-world.js. */
 const $ = id => document.getElementById(id);
 // The 12 Vietnamese zodiac animals, then squirrel and elephant (same set as BeHocVui)
 const FACES = ['🐭', '🐃', '🐯', '🐱', '🐲', '🐍', '🐴', '🐐', '🐵', '🐔', '🐶', '🐷', '🐿️', '🐘'];
@@ -17,14 +17,23 @@ const totalStars = k => Object.values(k.stars).flatMap(Object.values).reduce((a,
 const starsOf = id => kid.stars[kid.level][id] || 0;
 
 /* ---------- Map ---------- */
-const mapTemplate = document.createElement('template');
-mapTemplate.innerHTML = VIETNAM_MAP_SVG;
 const places = {};
-for (const p of mapTemplate.content.querySelectorAll('#vn-provinces path')) places[p.id] = p.dataset;
+/** One playable map. `noun` is what a single place on it is called. */
+function atlasOf(name, noun, color, svg, regions, questions, names = {}) {
+  const map = document.createElement('template');
+  map.innerHTML = svg;
+  for (const p of map.content.querySelectorAll('path[data-x]')) places[p.id] = { ...p.dataset, ...names[p.id] };
+  return { name, noun, color, map, regions, questions };
+}
+const ATLASES = [
+  atlasOf('Việt Nam', 'Nơi', '#ffd166', VIETNAM_MAP_SVG, VIETNAM_REGIONS, VIETNAM_QUESTIONS),
+  atlasOf('Thế giới', 'Nước', '#8ecae6', WORLD_MAP_SVG, WORLD_REGIONS, WORLD_QUESTIONS, WORLD_COUNTRIES),
+];
+let atlas = ATLASES[0];
 
-const ready = region => region.provinces.every(id => VIETNAM_QUESTIONS[id]);
+const ready = region => region.provinces.every(id => atlas.questions[id]);
 const finished = region => region.provinces.every(id => starsOf(id));
-const isOpen = i => i === 0 || kid.openAll || finished(VIETNAM_REGIONS[i - 1]);
+const isOpen = i => i === 0 || kid.openAll || finished(atlas.regions[i - 1]);
 
 function svgNode(tag, attrs, ...children) {
   const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -61,11 +70,20 @@ function zoomTo(svg, region) {
   // Numbers keep the same size on screen, however small the map is drawn
   new ResizeObserver(() => {
     const scale = Math.min(svg.clientWidth / w, svg.clientHeight / h);
-    if (scale) svg.style.setProperty('--num', `${18 / scale}px`);
+    if (!scale) return;
+    svg.style.setProperty('--num', `${18 / scale}px`);
+    svg.querySelector('.ring')?.setAttribute('r', 20 / scale);
   }).observe(svg);
 }
 function putNumber(svg, id, n) {
   svg.append(svgNode('text', { class: 'num', x: places[id].x, y: places[id].y }, n));
+}
+
+/** Colour the place being asked about; a tiny country also gets a ring around it. */
+function light(svg, id) {
+  const p = svg.getElementById(id), box = p.getBBox();
+  p.style.fill = 'var(--go)';
+  if (Math.max(box.width, box.height) < 12) svg.append(svgNode('circle', { class: 'ring', cx: box.x + box.width / 2, cy: box.y + box.height / 2 }));
 }
 
 /* ---------- Sound ---------- */
@@ -85,16 +103,10 @@ function beep(...notes) {
     });
   } catch { /* no sound on this device */ }
 }
-function speak(text) {
-  if (!window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const voices = speechSynthesis.getVoices(), vi = voices.find(v => v.lang.startsWith('vi'));
-  if (voices.length && !vi) return;      // another language would read Vietnamese wrongly
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'vi-VN';
-  u.rate = .9;
-  if (vi) u.voice = vi;
-  speechSynthesis.speak(u);
+/** Text as the voice reads it: "Singapore (Xin-ga-po)" is said "Xin-ga-po". */
+function spoken(text) {
+  for (const { name, say } of Object.values(places)) if (say) text = text.replaceAll(name, say);
+  return text;
 }
 
 /* ---------- UI helpers ---------- */
@@ -122,7 +134,7 @@ function button(text, onclick, cls, mark) {
   return b;
 }
 function header(title, back) {
-  window.speechSynthesis?.cancel();
+  hush();
   $('title').textContent = title;
   $('back').style.visibility = back ? 'visible' : 'hidden';
   $('back').onclick = back;
@@ -138,7 +150,7 @@ function mapScreen(friend, ...nodes) {
   map.id = 'map';
   side.id = 'side';
   panel.id = 'panel';
-  map.append(mapTemplate.content.cloneNode(true));
+  map.append(atlas.map.content.cloneNode(true));
   panel.append(...nodes);
   side.append(panel, friend);
   $('main').replaceChildren(map, side);
@@ -191,7 +203,7 @@ function showKids() {
   save.kids.forEach(k => {
     const card = el('div', 'card'), choose = el('button', 'kid'), edit = el('button', 'edit', '✏️');
     choose.append(face(k.face), el('b', '', k.name), el('small', '', LEVELS[k.level]), el('small', '', `⭐ ${totalStars(k)}`));
-    choose.onclick = () => { kid = k; beep(523, 659); showCountry(); };
+    choose.onclick = () => { kid = k; beep(523, 659); showAtlases(); };
     edit.setAttribute('aria-label', `Sửa ${k.name}`);
     edit.onclick = () => kidForm(k);
     card.append(choose, edit);
@@ -255,10 +267,23 @@ function kidForm(old) {
 }
 
 /* ---------- Map screens ---------- */
-function showCountry() {
+function showAtlases() {
   header(`${kid.name} ơi, mình đi đâu nào?`, showKids);
+  const row = el('div', 'row');
+  ATLASES.forEach(a => {
+    const all = a.regions.flatMap(r => r.provinces), b = el('button', 'atlas');
+    b.append(a.map.content.cloneNode(true), el('b', '', a.name), el('small', '', `${all.filter(starsOf).length}/${all.length}`));
+    b.style.background = a.color;
+    b.onclick = () => { atlas = a; beep(523); showCountry(); };
+    row.append(b);
+  });
+  centerScreen(buddy('wave'), row);
+}
+
+function showCountry() {
+  header(atlas.name, showAtlases);
   const list = el('div', 'list'), svg = mapScreen(buddy('wave'), list);
-  VIETNAM_REGIONS.forEach((r, i) => {
+  atlas.regions.forEach((r, i) => {
     const open = isOpen(i), play = open && ready(r);
     const go = () => { beep(523); showRegion(r); };
     const count = r.provinces.filter(starsOf).length;
@@ -276,14 +301,14 @@ function showCountry() {
 
 function showRegion(r) {
   header(r.name, showCountry);
-  const list = el('div', 'list two'), svg = mapScreen(buddy('', el('p', '', 'Chạm vào bản đồ hoặc chọn một nơi nhé!')), list);
+  const list = el('div', 'list two'), svg = mapScreen(buddy('', el('p', '', 'Chạm vào bản đồ hoặc chọn một ' + atlas.noun.toLowerCase() + ' nhé!')), list);
   r.provinces.forEach((id, i) => {
     const p = svg.getElementById(id), n = starsOf(id);
     const go = () => { beep(523); startRound(r, id); };
     p.style.fill = n ? r.color : '#fff';
     p.classList.add('tap');
     p.onclick = go;
-    const b = button(n ? `${i + 1}. ${places[id].name}` : `Nơi số ${i + 1}`, go, '', n ? '⭐'.repeat(n) : '❓');
+    const b = button(n ? `${i + 1}. ${places[id].name}` : `${atlas.noun} số ${i + 1}`, go, '', n ? '⭐'.repeat(n) : '❓');
     if (n) b.style.background = r.color;
     list.append(b);
     putNumber(svg, id, i + 1);
@@ -295,10 +320,10 @@ function showRegion(r) {
 function startRound(r, id) {
   const others = shuffle(r.provinces.filter(p => p !== id)).slice(0, 2).map(p => places[p].name);
   const first = {
-    q: 'Nơi đang sáng trên bản đồ tên là gì?', right: places[id].name, wrong: others,
+    q: `${atlas.noun} đang sáng trên bản đồ tên là gì?`, right: places[id].name, wrong: others,
     why: `Đây là ${places[id].name}.`,
   };
-  ask({ r, id, questions: [first, ...shuffle(VIETNAM_QUESTIONS[id][kid.level])], at: 0, missed: 0 });
+  ask({ r, id, questions: [first, ...shuffle(atlas.questions[id][kid.level])], at: 0, missed: 0 });
 }
 
 function ask(round) {
@@ -324,7 +349,7 @@ function ask(round) {
       b.classList.add('right');
       say.textContent = item.why;
       friend.say('happy', pick(RIGHT_LINES));
-      speak(item.why);
+      speak(spoken(item.why));
       const next = button(at + 1 < questions.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶', () => {
         round.at++;
         if (round.at < questions.length) ask(round); else finish(round);
@@ -336,10 +361,10 @@ function ask(round) {
     b.dataset.right = answer === item.right;
     list.append(b);
   });
-  const listen = button('🔊 Nghe câu hỏi', () => speak(`${item.q} ${[...list.childNodes].map(b => b.textContent).join('. ')}.`));
+  const listen = button('🔊 Nghe câu hỏi', () => speak(...[item.q, ...[...list.childNodes].map(b => b.textContent)].map(spoken)));
   const friend = buddy(at === 0 ? 'wave' : '', listen);
   const svg = mapScreen(friend, el('h2', '', item.q), list, say);
-  svg.getElementById(id).style.fill = 'var(--go)';
+  light(svg, id);
   zoomTo(svg, r);
 }
 
@@ -349,18 +374,18 @@ function finish({ r, id, missed }) {
   store();
   header('Giỏi quá!', () => showRegion(r));
   beep(523, 659, 784, 1047);
-  const stamp = el('div', 'stamp', places[id].fullName);
+  const stamp = el('div', 'stamp', places[id].fullName ?? places[id].name);
   stamp.prepend(el('div', '', '⭐'.repeat(stars)));
   const friend = buddy(stars === 3 ? 'celebrate' : stars === 2 ? 'happy' : 'wave',
     button('Đi tiếp ▶', () => done ? showCountry() : showRegion(r), 'go'));
   const nodes = [el('h2', 'big', 'Bé đã khám phá'), stamp], done = !before && finished(r);
   if (done) {
-    const next = VIETNAM_REGIONS[VIETNAM_REGIONS.indexOf(r) + 1];
+    const next = atlas.regions[atlas.regions.indexOf(r) + 1];
     nodes.push(el('p', '', `🏅 Bé đã đi hết vùng ${r.name}!${next ? ` Vùng ${next.name} ${ready(next) ? 'đã mở' : 'sắp có'}.` : ''}`));
   }
   centerScreen(friend, ...nodes);
   friend.say('', RESULT_LINES[stars], true);
-  speak(`Giỏi quá! Bé đã khám phá ${places[id].name}.`);
+  speak(spoken(`Giỏi quá! Bé đã khám phá ${places[id].name}.`));
 }
 
 showKids();

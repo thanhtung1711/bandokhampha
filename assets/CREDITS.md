@@ -32,6 +32,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## js/map-world.js
+
+- Source: Natural Earth 1:50m admin 0 countries (https://www.naturalearthdata.com), public domain
+- Changes: borders simplified, projected to Equal Earth, Antarctica left out,
+  Hoang Sa and Truong Sa added to Vietnam from the province data above, some
+  disputed areas drawn with one country (see `MERGE` in the build script)
+
 ## fonts/Baloo2-Variable.ttf
 
 - Baloo 2, SIL Open Font License 1.1. License text: `fonts/OFL.txt`
