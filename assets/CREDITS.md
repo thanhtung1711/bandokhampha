@@ -54,3 +54,7 @@ SOFTWARE.
   License text: `lib/three-LICENSE.txt`
 - Source: https://github.com/mrdoob/three.js/blob/r159/build/three.min.js
 - The water buffalo (`js/buddy3d.js`) is built in this project's own code.
+
+## audio/vi/
+
+- Vietnamese lines generated with Vbee AIVoice (https://vbee.vn), voice "HN - Ngọc Huyền"
