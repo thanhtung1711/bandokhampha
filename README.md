@@ -3,7 +3,8 @@
 Game giáo dục chạy thẳng trên trình duyệt cho trẻ tiểu học: khám phá Việt Nam
 và thế giới, mở khoá từng tỉnh, từng nước bằng cách trả lời câu hỏi.
 
-**Trạng thái:** mới tạo dự án, chưa có game.
+**Trạng thái:** chơi được vùng Đồng bằng sông Hồng (6 tỉnh/thành, 2 mức: lớp
+1–3 và lớp 4–5). Các vùng khác sắp có.
 
 ## Chạy thử
 

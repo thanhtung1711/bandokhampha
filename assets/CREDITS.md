@@ -1,6 +1,6 @@
 # Credits
 
-## map-vietnam.svg
+## map-vietnam.svg (also js/map-vietnam.js)
 
 - Source: [vietnamese-provinces-database](https://github.com/ThangLeQuoc/vietnamese-provinces-database)
   (`json/geojson`, commit `8b78ba5118715e1fa81769286724db79346abf52`)
@@ -31,3 +31,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## fonts/Baloo2-Variable.ttf
+
+- Baloo 2, SIL Open Font License 1.1. License text: `fonts/OFL.txt`
+
+## images/emoji/
+
+- Microsoft Fluent Emoji (Color), MIT License, Copyright (c) Microsoft Corporation
+- Source: https://github.com/microsoft/fluentui-emoji
+
+## lib/three.min.js
+
+- three.js r159, MIT License, Copyright 2010-2023 three.js authors.
+  License text: `lib/three-LICENSE.txt`
+- Source: https://github.com/mrdoob/three.js/blob/r159/build/three.min.js
+- The water buffalo (`js/buddy3d.js`) is built in this project's own code.
