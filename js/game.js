@@ -1,11 +1,12 @@
-/* ENGINE + UI. No content here: see data-vietnam*.js and data-world.js. */
+/* ENGINE + UI. No content here: see data-*.js. */
 const $ = id => document.getElementById(id);
 // The 12 Vietnamese zodiac animals, then squirrel and elephant (same set as BeHocVui)
 const FACES = ['🐭', '🐃', '🐯', '🐱', '🐲', '🐍', '🐴', '🐐', '🐵', '🐔', '🐶', '🐷', '🐿️', '🐘'];
 const LEVELS = { easy: 'Lớp 1–3', hard: 'Lớp 4–5' };
 
 /* ---------- Saved data ---------- */
-// { kids: [{ id, name, face, level, openAll, stars: { easy: { 'vn-01': 3 }, hard: {} } }] }
+// { kids: [{ id, name, face, level, openAll, stars: { easy: { 'vn-01': 3 }, hard: {} },
+//   missed: { easy: [{ id: 'vn-01', q: 'question text' }], hard: [] } }] }   `missed` = questions to review
 const SAVE_KEY = 'bandokhampha:v1';
 let save = { kids: [] };
 try { save = JSON.parse(localStorage.getItem(SAVE_KEY)) || save; } catch { /* start fresh */ }
@@ -15,6 +16,14 @@ function store() {
 let kid = null;
 const totalStars = k => Object.values(k.stars).flatMap(Object.values).reduce((a, b) => a + b, 0);
 const starsOf = id => kid.stars[kid.level][id] || 0;
+/** Questions this child got wrong, at this level (children saved by an older version have no list yet). */
+const missedList = () => ((kid.missed ??= {})[kid.level] ??= []);
+function remember(id, q, wrong) {
+  const list = missedList(), at = list.findIndex(m => m.id === id && m.q === q);
+  if (wrong && at < 0) list.push({ id, q });
+  if (!wrong && at >= 0) list.splice(at, 1);
+  store();
+}
 
 /* ---------- Map ---------- */
 const places = {};
@@ -30,6 +39,7 @@ const ATLASES = [
   atlasOf('Thế giới', 'Nước', '#8ecae6', WORLD_MAP_SVG, WORLD_REGIONS, WORLD_QUESTIONS, WORLD_COUNTRIES),
 ];
 let atlas = ATLASES[0];
+const FLAGS = WORLD_COUNTRIES;      // every country has a flag file named after its id
 
 const ready = region => region.provinces.every(id => atlas.questions[id]);
 const finished = region => region.provinces.every(id => starsOf(id));
@@ -124,6 +134,13 @@ function face(emoji) {
   img.alt = emoji;
   img.src = `assets/images/emoji/${[...emoji].map(c => c.codePointAt(0).toString(16)).filter(c => c !== 'fe0f').join('-')}.svg`;
   img.onerror = () => img.replaceWith(el('span', 'glyph', emoji));
+  return img;
+}
+/** Flag of a country; `secret` leaves its name out of the alt text. */
+function flag(id, secret) {
+  const img = el('img', 'flag');
+  img.src = `assets/images/flags/${id}.svg`;
+  img.alt = secret ? 'Lá cờ cần đoán' : `Lá cờ ${places[id].name}`;
   return img;
 }
 function button(text, onclick, cls, mark) {
@@ -277,7 +294,10 @@ function showAtlases() {
     b.onclick = () => { atlas = a; beep(523); showCountry(); };
     row.append(b);
   });
-  centerScreen(buddy('wave'), row);
+  const extra = el('div', 'games'), review = reviewItems().length;
+  extra.append(button('📖 Sổ khám phá', () => { beep(523); showBook(); }));
+  if (review) extra.append(button(`🔁 Ôn lại ${review} câu`, () => { beep(523, 659); startReview(); }));
+  centerScreen(buddy('wave', extra), row);
 }
 
 function showCountry() {
@@ -301,10 +321,15 @@ function showCountry() {
 
 function showRegion(r) {
   header(r.name, showCountry);
-  const list = el('div', 'list two'), svg = mapScreen(buddy('', el('p', '', 'Chạm vào bản đồ hoặc chọn một ' + atlas.noun.toLowerCase() + ' nhé!')), list);
+  const noun = atlas.noun.toLowerCase(), games = el('div', 'games');
+  games.append(button('🔍 Tìm trên bản đồ', () => { beep(523, 659); startFind(r); }));
+  if (r.provinces.every(id => FLAGS[id])) games.append(button('🚩 Đố lá cờ', () => { beep(523, 659); startFlags(r); }));
+  const extra = explored(r).length >= GAME_MIN ? [games]
+    : [el('p', '', `Chạm vào bản đồ hoặc chọn một ${noun} nhé!`), el('small', '', `🔒 Khám phá ${GAME_MIN} ${noun} để mở trò chơi`)];
+  const list = el('div', 'list two'), svg = mapScreen(buddy('', ...extra), list);
   r.provinces.forEach((id, i) => {
     const p = svg.getElementById(id), n = starsOf(id);
-    const go = () => { beep(523); startRound(r, id); };
+    const go = () => { beep(523); showPlace(r, id); };
     p.style.fill = n ? r.color : '#fff';
     p.classList.add('tap');
     p.onclick = go;
@@ -316,19 +341,170 @@ function showRegion(r) {
   zoomTo(svg, r);
 }
 
-/* ---------- One round: name the place + 5 authored questions ---------- */
-function startRound(r, id) {
-  const others = shuffle(r.provinces.filter(p => p !== id)).slice(0, 2).map(p => places[p].name);
-  const first = {
-    q: `${atlas.noun} đang sáng trên bản đồ tên là gì?`, right: places[id].name, wrong: others,
-    why: `Đây là ${places[id].name}.`,
-  };
-  ask({ r, id, questions: [first, ...shuffle(atlas.questions[id][kid.level])], at: 0, missed: 0 });
+/* ---------- Place card: look and listen before the questions ---------- */
+/** Up to 3 explanations that stand alone; a place short of them borrows from the other level. */
+function cardFacts(id) {
+  const from = level => shuffle(atlas.questions[id][level]).map(q => q.why).filter(w => !NEEDS_QUESTION.some(x => x.test(w)));
+  const own = from(kid.level).slice(0, 3);
+  return own.length > 1 ? own : [...own, ...from(kid.level === 'easy' ? 'hard' : 'easy')].slice(0, 2);
+}
+function showPlace(r, id) {
+  header(places[id].name, () => showRegion(r));
+  const facts = cardFacts(id);
+  const card = el('div', 'place'), pic = el('div', 'pic'), text = el('div', 'facts');
+  card.append(pic, text);
+  if (PHOTOS[id]) {
+    const fig = el('figure'), img = el('img');
+    img.src = `assets/images/places/${id}.jpg`;
+    img.alt = PHOTOS[id];
+    fig.append(img, el('figcaption', '', PHOTOS[id]));
+    pic.append(fig);
+  }
+  if (FLAGS[id]) text.append(flag(id));
+  facts.forEach(f => text.append(el('p', '', f)));
+  centerScreen(buddy('wave', button('🔊 Nghe', () => speak(...[places[id].name, ...facts].map(spoken))),
+    button('Vào đố ▶', () => { beep(523, 659); startRound(r, id); }, 'go')), card);
 }
 
+/* ---------- One round: name the place + 5 authored questions ---------- */
+const nameOf = id => places[id].name;
+/** Two other places of the region, as wrong answers. */
+const othersOf = (r, id) => shuffle(r.provinces.filter(p => p !== id)).slice(0, 2).map(nameOf);
+const nameQuestion = (r, id) => ({
+  r, id, q: `${atlas.noun} đang sáng trên bản đồ tên là gì?`, right: nameOf(id), wrong: othersOf(r, id), why: `Đây là ${nameOf(id)}.`,
+});
+const FLAG_Q = 'Lá cờ này của nước nào?';
+const flagQuestion = (r, id) => ({ r, id, flag: true, q: FLAG_Q, right: nameOf(id), wrong: othersOf(r, id), why: `Đây là ${nameOf(id)}.` });
+
+function startRound(r, id) {
+  const authored = shuffle(atlas.questions[id][kid.level]).map(q => ({ ...q, r, id }));
+  ask({ questions: [nameQuestion(r, id), ...authored], at: 0, missed: 0, back: () => showRegion(r), end: round => finish(r, id, round.missed) });
+}
+
+/* ---------- Extra games of a region, and review ---------- */
+const ROUND = 6, GAME_MIN = 3;
+/** Places the games may ask about: those explored, or all when parents opened everything. */
+const explored = r => r.provinces.filter(id => kid.openAll || starsOf(id));
+
+function startFlags(r) {
+  ask({ questions: shuffle(explored(r)).slice(0, ROUND).map(id => flagQuestion(r, id)), at: 0, missed: 0,
+    back: () => showRegion(r), end: round => gameOver(round, () => startFlags(r)) });
+}
+
+/** The missed questions that still exist, each with its map and region. */
+function reviewItems() {
+  return missedList().flatMap(({ id, q }) => {
+    const a = ATLASES.find(x => x.questions[id]), r = a?.regions.find(x => x.provinces.includes(id));
+    if (!r) return [];
+    atlas = a;      // nameQuestion() words itself for the current map
+    const item = [nameQuestion(r, id), ...FLAGS[id] ? [flagQuestion(r, id)] : [], ...a.questions[id][kid.level]].find(x => x.q === q);
+    return item ? [{ ...item, r, id, atlas: a }] : [];
+  });
+}
+function startReview() {
+  ask({ questions: shuffle(reviewItems()).slice(0, ROUND), at: 0, missed: 0, back: showAtlases, end: round => gameOver(round) });
+}
+
+/** "Where is Huế?": tap the map, or the button with the same number (tiny places are hard to hit). */
+function startFind(r) {
+  find({ r, targets: shuffle(explored(r)).slice(0, ROUND), at: 0, missed: 0, back: () => showRegion(r) });
+}
+function find(round) {
+  const { r, targets, at } = round, id = targets[at], back = round.back;
+  header(`Câu ${at + 1} / ${targets.length}`, back);
+  const list = el('div', 'numbers'), say = el('p');
+  say.id = 'say';
+  say.setAttribute('aria-live', 'polite');
+  const buttons = {};
+  let clean = true, done = false;
+  const tap = tapped => {
+    if (done || buttons[tapped].disabled) return;
+    if (tapped !== id) {
+      beep(330, 294);
+      buttons[tapped].disabled = true;
+      if (clean) round.missed++;
+      clean = false;
+      say.textContent = `Đó là ${nameOf(tapped)}. Bé tìm lại nhé!`;
+      friend.say('think', 'Thử lại nhé!');
+      return;
+    }
+    done = true;
+    beep(523, 659, 784);
+    Object.values(buttons).forEach(b => { b.disabled = true; });
+    buttons[id].classList.add('right');
+    light(svg, id);
+    remember(id, nameQuestion(r, id).q, !clean);
+    const why = `Đây là ${nameOf(id)}.`;
+    say.textContent = why;
+    friend.say('happy', pick(RIGHT_LINES));
+    speak(spoken(why));
+    const next = button(at + 1 < targets.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶', () => {
+      round.at++;
+      if (round.at < targets.length) find(round); else gameOver({ ...round, questions: targets }, () => startFind(r));
+    }, 'go');
+    listen.replaceWith(next);
+    next.focus({ preventScroll: true });
+  };
+  const ask = () => speak('Bé hãy tìm trên bản đồ nhé!', spoken(nameOf(id)));
+  const listen = button('🔊 Nghe câu hỏi', ask), friend = buddy(at === 0 ? 'wave' : '', listen);
+  const svg = mapScreen(friend, el('h2', '', `${nameOf(id)} ở đâu?`), list, say);
+  r.provinces.forEach((p, i) => {
+    const place = svg.getElementById(p), b = buttons[p] = button(String(i + 1), () => tap(p));
+    list.append(b);
+    place.style.fill = r.color;
+    place.classList.add('tap');
+    place.onclick = () => tap(p);
+    putNumber(svg, p, i + 1);
+  });
+  zoomTo(svg, r);
+}
+
+/** End of a game or review: how many were right at the first try. No stars are won or lost. */
+function gameOver({ questions, missed, back }, again) {
+  const right = questions.length - missed, left = again ? 0 : reviewItems().length;
+  header('Giỏi quá!', back);
+  beep(523, 659, 784, 1047);
+  const nodes = [el('h2', 'big', `Đúng ngay ${right} / ${questions.length} câu`)];
+  if (!again) nodes.push(el('p', '', left ? `Còn ${left} câu để ôn thêm.` : 'Bé đã ôn xong hết rồi!'));
+  const more = again ?? (left ? startReview : null);
+  centerScreen(buddy(missed ? 'happy' : 'celebrate', ...more ? [button('Chơi lại 🔁', more)] : [], button('Đi tiếp ▶', back, 'go')), ...nodes);
+}
+
+/* ---------- Sticker book ---------- */
+function showBook() {
+  header('Sổ khám phá', showAtlases);
+  const book = el('div', 'book');
+  ATLASES.forEach(a => {
+    const all = a.regions.flatMap(r => r.provinces);
+    book.append(el('h2', '', `${a.name}: ${all.filter(starsOf).length}/${all.length}`));
+    a.regions.forEach((r, i) => {
+      atlas = a;
+      const open = isOpen(i) && ready(r), grid = el('div', 'stickers');
+      book.append(el('h3', '', `${finished(r) ? '🏅 ' : ''}${r.name}`), grid);
+      r.provinces.forEach(id => {
+        const n = starsOf(id), b = el('button', n ? 'sticker' : 'sticker locked');
+        if (n && PHOTOS[id]) {
+          const img = el('img');
+          img.src = `assets/images/places/${id}.jpg`;
+          img.alt = '';
+          img.loading = 'lazy';
+          b.append(img);
+        } else b.append(el('span', 'glyph', n ? '📍' : '❓'));
+        b.append(el('b', '', n ? nameOf(id) : 'Chưa khám phá'), el('small', '', '⭐'.repeat(n)));
+        b.disabled = !open;
+        b.onclick = () => { atlas = a; beep(523); if (n) showPlace(r, id); else showRegion(r); };
+        grid.append(b);
+      });
+    });
+  });
+  centerScreen(null, book);
+}
+
+/* ---------- Asking questions ---------- */
 function ask(round) {
-  const { r, id, questions, at } = round, item = questions[at];
-  header(`Câu ${at + 1} / ${questions.length}`, () => showRegion(r));
+  const { questions, at } = round, item = questions[at], { r, id } = item;
+  if (item.atlas) atlas = item.atlas;      // a review can go from one map to the other
+  header(`Câu ${at + 1} / ${questions.length}`, round.back);
   const list = el('div', 'list'), say = el('p');
   say.id = 'say';
   say.setAttribute('aria-live', 'polite');
@@ -347,12 +523,13 @@ function ask(round) {
       beep(523, 659, 784);
       list.childNodes.forEach(x => { x.disabled = true; });
       b.classList.add('right');
+      remember(id, item.q, !clean);
       say.textContent = item.why;
       friend.say('happy', pick(RIGHT_LINES));
       speak(spoken(item.why));
       const next = button(at + 1 < questions.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶', () => {
         round.at++;
-        if (round.at < questions.length) ask(round); else finish(round);
+        if (round.at < questions.length) ask(round); else round.end(round);
       }, 'go');
       listen.replaceWith(next);
       next.focus({ preventScroll: true });
@@ -364,11 +541,12 @@ function ask(round) {
   const listen = button('🔊 Nghe câu hỏi', () => speak(...[item.q, ...[...list.childNodes].map(b => b.textContent)].map(spoken)));
   const friend = buddy(at === 0 ? 'wave' : '', listen);
   const svg = mapScreen(friend, el('h2', '', item.q), list, say);
+  if (item.flag) return $('map').replaceChildren(flag(id, true));      // the lit map would give the answer away
   light(svg, id);
   zoomTo(svg, r);
 }
 
-function finish({ r, id, missed }) {
+function finish(r, id, missed) {
   const before = finished(r), stars = missed <= 1 ? 3 : missed <= 3 ? 2 : 1;
   kid.stars[kid.level][id] = Math.max(starsOf(id), stars);
   store();

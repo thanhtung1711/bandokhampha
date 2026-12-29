@@ -48,6 +48,16 @@ SOFTWARE.
 - Microsoft Fluent Emoji (Color), MIT License, Copyright (c) Microsoft Corporation
 - Source: https://github.com/microsoft/fluentui-emoji
 
+## images/flags/
+
+- flag-icons, MIT License, Copyright (c) 2013 Panayiotis Lipiridis
+- Source: https://github.com/lipis/flag-icons (`flags/4x3`)
+
+## images/places/
+
+- Photos from Wikimedia Commons, each with its own open licence:
+  see `images/places/CREDITS.md`
+
 ## lib/three.min.js
 
 - three.js r159, MIT License, Copyright 2010-2023 three.js authors.

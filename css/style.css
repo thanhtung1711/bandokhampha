@@ -56,6 +56,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .list.two { grid-template-columns: 1fr 1fr; }
 .list button { display: flex; align-items: center; gap: 12px; text-align: left; }
 .list button span { flex: 1; }
+.list.two button { flex-wrap: wrap; }      /* stars go below a long name */
+.list.two button span { flex: 1 1 auto; }
 #say { min-height: 2.5em; }
 
 .center {
@@ -78,6 +80,27 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .face { font-size: 2.2rem; line-height: 1; padding: 6px; width: 72px; height: 72px; border: 4px solid transparent; }
 .face.on, .level.on { background: #fff3c4; border-color: var(--go); }
 .level { border: 4px solid transparent; }
+.games { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; }
+.games button { background: #fff3c4; padding: 8px 10px; }
+.numbers { display: flex; flex-wrap: wrap; gap: 12px; }
+.pic { display: flex; justify-content: center; }
+figure { margin: 0; background: #fff; padding: 10px 10px 4px; border-radius: 24px; }
+figure img { display: block; max-width: 100%; max-height: clamp(150px, 42vh, 420px); margin: auto; border-radius: 16px; }
+.place { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; max-width: 1160px; }
+.place > * { flex: 1 1 0; min-width: 0; }
+.facts .flag { width: 150px; justify-self: center; }
+.flag { border: 2px solid #17375e40; border-radius: 10px; }
+#map .flag { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; margin: auto; position: relative; top: 50%; transform: translateY(-50%); }
+.facts { display: grid; gap: 10px; max-width: 760px; }
+.facts p { background: #fff; border-radius: 16px; padding: 8px 18px; }
+.book { width: 100%; max-width: 1100px; display: grid; gap: 14px; }
+.book h3 { margin: 6px 0 0; }
+.stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.sticker { padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sticker img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; border-radius: 14px; }
+.sticker b { line-height: 1.1; }
+.sticker .glyph { font-size: 3rem; }
+.sticker.locked { background: #ffffff80; font-size: 1rem; }
 .danger { color: #b3261e; border: 3px solid #f3b8b4; }
 
 /* Bé Trâu: always in the bottom right corner, in its own strip so it covers nothing */
@@ -109,6 +132,12 @@ input { font: inherit; color: inherit; width: min(100%, 360px); min-height: 64px
   .row:has(.atlas) { flex-direction: column; align-items: center; }
   .atlas { flex: none; width: 100%; max-width: 460px; }
   .atlas svg { height: auto; }
+  .place { flex-direction: column; }
+  .place > * { flex: none; }
+  figure img { max-height: 30vh; }
+  .facts .flag { width: 96px; }
+  .numbers { gap: 8px; }
+  .stickers { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
   .stage { width: 92px; height: 108px; }
   .bubble { padding: 3px 12px; font-size: 1rem; }
 }

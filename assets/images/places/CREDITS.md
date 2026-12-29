@@ -1,0 +1,74 @@
+# Photos of places
+
+All from Wikimedia Commons. Changes: scaled down, metadata removed.
+
+- `vn-01.jpg`: [Tháp_Rùa_5.jpg](https://commons.wikimedia.org/wiki/File:Th%C3%A1p_R%C3%B9a_5.jpg), Jon Rawlinson, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `vn-31.jpg`: [Cat_Ba_town.JPG](https://commons.wikimedia.org/wiki/File:Cat_Ba_town.JPG), Binh Giang, Public domain
+- `vn-22.jpg`: [Ha_Long_Bay_in_2019.jpg](https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg), Taewangkorea, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `vn-24.jpg`: [Đám_cưới_chuột.JPG](https://commons.wikimedia.org/wiki/File:%C4%90%C3%A1m_c%C6%B0%E1%BB%9Bi_chu%E1%BB%99t.JPG), Unknown artisan from the village of Dong Ho., Public domain
+- `vn-33.jpg`: [Dimocarpus longan fruits.jpg](https://commons.wikimedia.org/wiki/File:Dimocarpus_longan_fruits.jpg), Unknown, Public domain
+- `vn-37.jpg`: [Muaxuantamcoc.jpg](https://commons.wikimedia.org/wiki/File:Muaxuantamcoc.jpg), Kien1980v (thảo luận), Public domain
+- `vn-25.jpg`: [Mausoleum_of_Hung_King.JPG](https://commons.wikimedia.org/wiki/File:Mausoleum_of_Hung_King.JPG), Viethavvh at vi.wikipedia, Public domain
+- `vn-19.jpg`: [Babenp_2007_01_3.jpg](https://commons.wikimedia.org/wiki/File:Babenp_2007_01_3.jpg), Rolf Müller (User:Rolfmueller), [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- `vn-20.jpg`: [Illicium verum20170511 7549.jpg](https://commons.wikimedia.org/wiki/File:Illicium_verum20170511_7549.jpg), Bff, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `vn-04.jpg`: [Bangioc9tam.jpg](https://commons.wikimedia.org/wiki/File:Bangioc9tam.jpg), Lê Minh Phát, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `vn-08.jpg`: [Ma Pi Leng Pass winding road Ha Giang Vietnam.jpg](https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg), Khánh Hmoong, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `vn-15.jpg`: [Fansipan_Summit.jpg](https://commons.wikimedia.org/wiki/File:Fansipan_Summit.jpg), Isderion (talk), [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+- `vn-12.jpg`: [Macadamia_nuts_on_tree.JPG](https://commons.wikimedia.org/wiki/File:Macadamia_nuts_on_tree.JPG), MorePix, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-11.jpg`: [Bauhinia_variegata_flower.jpg](https://commons.wikimedia.org/wiki/File:Bauhinia_variegata_flower.jpg), Peter1968 at English Wikipedia, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
+- `vn-14.jpg`: [Mộc Châu.jpg](https://commons.wikimedia.org/wiki/File:M%E1%BB%99c_Ch%C3%A2u.jpg), haithanh, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `vn-38.jpg`: [Tay_Do_castle_South_gate.JPG](https://commons.wikimedia.org/wiki/File:Tay_Do_castle_South_gate.JPG), vi:Thành viên:Silviculture, Public domain
+- `vn-40.jpg`: [Annamite_range_pu_mat_2007_05.jpg](https://commons.wikimedia.org/wiki/File:Annamite_range_pu_mat_2007_05.jpg), Rolf Müller (User:Rolfmueller), [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+- `vn-42.jpg`: [Cervus_nippon_002.jpg](https://commons.wikimedia.org/wiki/File:Cervus_nippon_002.jpg), Lilly M, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-44.jpg`: [Phongnhakebang6.jpg](https://commons.wikimedia.org/wiki/File:Phongnhakebang6.jpg), Genghiskhanviet, Public domain
+- `vn-46.jpg`: [Huế_(2024)_-_Meridian_Gate_-_Ngọ_Môn_(Hoàng_thành_Huế)_-_img_02.jpg](https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_(2024)_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)_-_img_02.jpg), Chainwit., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- `vn-48.jpg`: [Cầu_Rồng.jpg](https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_R%E1%BB%93ng.jpg), Bùi Thụy Đào Nguyên, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-51.jpg`: [Mot_phan_quang_canh_Ly_Son.jpg](https://commons.wikimedia.org/wiki/File:Mot_phan_quang_canh_Ly_Son.jpg), Từ Trung Tâm Dữ Liệu Hoàng Sa, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- `vn-52.jpg`: [Bộ_cồng_chiêng.jpg](https://commons.wikimedia.org/wiki/File:B%E1%BB%99_c%E1%BB%93ng_chi%C3%AAng.jpg), Bùi Thụy Đào Nguyên, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-66.jpg`: [Gành Đá Đĩa - Phú Yên.jpg](https://commons.wikimedia.org/wiki/File:G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a_-_Ph%C3%BA_Y%C3%AAn.jpg), Đông Hồ, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `vn-56.jpg`: [Nha_Trang_,_Vietnam_-_panoramio_(35).jpg](https://commons.wikimedia.org/wiki/File:Nha_Trang_,_Vietnam_-_panoramio_(35).jpg), Kaz Ish, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-68.jpg`: [Xuan_Huong_Lake_08.jpg](https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_08.jpg), Diane Selwyn, Public domain
+- `vn-75.jpg`: [Cat_Tien_National_Park,_Vietnam.jpg](https://commons.wikimedia.org/wiki/File:Cat_Tien_National_Park,_Vietnam.jpg), Vyacheslav Argenberg, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `vn-79.jpg`: [Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG](https://commons.wikimedia.org/wiki/File:Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG), Diego Delso, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-80.jpg`: [Dau_Tieng_Lake_-_50766650163.png](https://commons.wikimedia.org/wiki/File:Dau_Tieng_Lake_-_50766650163.png), Cuong Tran, Public domain
+- `vn-82.jpg`: [Sacred_lotus_Nelumbo_nucifera.jpg](https://commons.wikimedia.org/wiki/File:Sacred_lotus_Nelumbo_nucifera.jpg), T.Voekler, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-86.jpg`: [Coconut palm trees in Goa.jpg](https://commons.wikimedia.org/wiki/File:Coconut_palm_trees_in_Goa.jpg), Froglow, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `vn-92.jpg`: [Một_cảnh_ở_chợ_nổi_Cái_Răng.jpg](https://commons.wikimedia.org/wiki/File:M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg), Bùi Thụy Đào Nguyên, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `vn-91.jpg`: [Bai-sao-phu-quoc-tuonglamphotos.jpg](https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg), [//commons.wikimedia.org/wiki/User:Trantuonglam Trantuonglam], [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `vn-96.jpg`: [Muicamau.jpg](https://commons.wikimedia.org/wiki/File:Muicamau.jpg), Colalumbu, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-LAO.jpg`: [Phou_si_Luang_Prabang_Laos_プーシーの丘_ラオス・ルアンプラバーン_DSCF6777.jpg](https://commons.wikimedia.org/wiki/File:Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg), 松岡明芳, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `w-KHM.jpg`: [Angkor_Wat.jpg](https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg), Bjørn Christian Tørrissen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-THA.jpg`: [Wat Phra Si Sanphet Ayutthaya Historic Park Thailand by Don Ramey Logan.jpg](https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya_Historic_Park_Thailand_by_Don_Ramey_Logan.jpg), Don Ramey Logan, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-MMR.jpg`: [Bagan,_Burma.jpg](https://commons.wikimedia.org/wiki/File:Bagan,_Burma.jpg), Corto Maltese 1999, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `w-MYS.jpg`: [Petronas Panorama II.jpg](https://commons.wikimedia.org/wiki/File:Petronas_Panorama_II.jpg), Someformofhuman, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-SGP.jpg`: [Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg](https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg), Shiny Things., [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `w-IDN.jpg`: [202306_Varanus_komodoensis.jpg](https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg), James Jolokia (james1203), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- `w-BRN.jpg`: [Kampong_Ayer_Brunei_Darussalam.jpg](https://commons.wikimedia.org/wiki/File:Kampong_Ayer_Brunei_Darussalam.jpg), the Tourism Development Department of Brunei, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- `w-PHL.jpg`: [Chocolate_Hills_Bohol.JPG](https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG), P199, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `w-TLS.jpg`: [Christ_Dili.jpg](https://commons.wikimedia.org/wiki/File:Christ_Dili.jpg), Kok Leng, Yeo from Singapore, Singapore, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `w-CHN.jpg`: [The_Great_Wall_of_China_at_Jinshanling-edit.jpg](https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg), Severin.stalder, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `w-JPN.jpg`: [View_of_Mount_Fuji_from_Ōwakudani_20211202.jpg](https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg), Suicasmo, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-KOR.jpg`: [Korea_Spring_of_Insadong_23_(13326968084).jpg](https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg), Korea.net / Korean Culture and Information Service (Jeon Han), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `w-IND.jpg`: [Taj_Mahal_(Edited).jpeg](https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg), Yann; edited by Jim Carter, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-MNG.jpg`: [Mongolian Ger.jpg](https://commons.wikimedia.org/wiki/File:Mongolian_Ger.jpg), Mark Fischer, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `w-SAU.jpg`: [Camelus_dromedarius_in_Nuweiba.jpg](https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg), Florian Prischl, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `w-FRA.jpg`: [Tour_Eiffel_Wikimedia_Commons_(cropped).jpg](https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg), Benh LIEU SONG, Public domain
+- `w-GBR.jpg`: [Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg](https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg), Christian David, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-DEU.jpg`: [Brandenburger_Tor_abends.jpg](https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg), Thomas Wolf, www.foto-tw.de, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `w-ITA.jpg`: [Colosseo_2020.jpg](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg), FeaturedPics, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-ESP.jpg`: [Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg](https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg), ProtoplasmaKid, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- `w-RUS.jpg`: [Saint_Basil's_Cathedral_in_Moscow.jpg](https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg), Tsy1980, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-EGY.jpg`: [Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg](https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg), Douwe C. van der Zee, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-DZA.jpg`: [Sand dunes Taghit Béchar Algeria. al arg.jpg](https://commons.wikimedia.org/wiki/File:Sand_dunes_Taghit_B%C3%A9char_Algeria._al_arg.jpg), Abdelli amal, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-NGA.jpg`: [Jollof_Rice_with_Stew.jpg](https://commons.wikimedia.org/wiki/File:Jollof_Rice_with_Stew.jpg), Noahalorwu, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-KEN.jpg`: [Zebras, Maasai Mara 01.jpg](https://commons.wikimedia.org/wiki/File:Zebras,_Maasai_Mara_01.jpg), Michelle Juma, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-ZAF.jpg`: [Table_Mountain_DanieVDM.jpg](https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg), Danie van der Merwe from Cape Town, South Africa, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- `w-USA.jpg`: [Front view of Statue of Liberty (cropped).jpg](https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg), AskALotl, [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `w-CAN.jpg`: [Polar Bear - Alaska (cropped).jpg](https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg), Alan Wilson, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `w-MEX.jpg`: [Chichen Itza 3.jpg](https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg), Daniel Schwen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-CUB.jpg`: [A classic car in Havana, 2016.jpg](https://commons.wikimedia.org/wiki/File:A_classic_car_in_Havana,_2016.jpg), Brady Dale, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-BRA.jpg`: [Christ the Redeemer - Cristo Redentor.jpg](https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg), Arne Müseler, [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)
+- `w-ARG.jpg`: [Perito Moreno Glacier 2023.jpg](https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg), Fernando, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-AUS.jpg`: [ULURU.jpg](https://commons.wikimedia.org/wiki/File:ULURU.jpg), Ek2030372672, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `w-NZL.jpg`: [Queenstown 1 (8168013172).jpg](https://commons.wikimedia.org/wiki/File:Queenstown_1_(8168013172).jpg), Bernard Spragg. NZ from Christchurch, New Zealand, [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `w-FJI.jpg`: [Blue Linckia Starfish.JPG](https://commons.wikimedia.org/wiki/File:Blue_Linckia_Starfish.JPG), Richard Ling <wikipedia@rling.com>, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
